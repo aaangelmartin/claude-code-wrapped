@@ -126,9 +126,9 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:0 0 20px;text-wrap:bal
 .bw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.bleed{position:absolute}
 
 /* summary poster: a 9:16 story card, sized in cqw so it looks the same on every screen */
-.s.poster{padding:12px;align-items:center;justify-content:center}
+.s.poster{padding:64px 12px 16px;align-items:center;justify-content:center}
 .s.poster .in{max-width:none;display:flex;justify-content:center}
-.sum{--pb:var(--ivory);--pf:var(--ink);--pm:var(--g550);--pa:var(--clay);--pl:rgba(20,20,19,.16);--ppb:var(--clay);--ppf:var(--ink);container-type:inline-size;width:min(100%,calc((100dvh - 24px) * 9 / 16));aspect-ratio:9/16;flex:none;background:var(--pb);color:var(--pf);border-radius:min(5cqw,28px);
+.sum{--pb:var(--ivory);--pf:var(--ink);--pm:var(--g550);--pa:var(--clay);--pl:rgba(20,20,19,.16);--ppb:var(--clay);--ppf:var(--ink);container-type:inline-size;width:min(100%,calc((100dvh - 80px) * 9 / 16));aspect-ratio:9/16;flex:none;background:var(--pb);color:var(--pf);border-radius:min(5cqw,28px);
   padding:7cqw 7cqw 6cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 90px -40px rgba(20,20,19,.55);position:relative;overflow:hidden}
 .sum .hd{display:flex;justify-content:space-between;align-items:center;gap:3cqw}
 .sum .hd .ttl{font:300 6.4cqw/1 var(--serif);letter-spacing:-.02em}
@@ -158,15 +158,17 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:0 0 20px;text-wrap:bal
 .share h2{font:300 clamp(24px,3.6vh,34px)/1.1 var(--serif);letter-spacing:-.02em;margin:0}
 .share .sub{font:400 14px var(--sans);color:var(--g550);margin:8px 0 0}
 .s.share-s{padding-bottom:max(16px,env(safe-area-inset-bottom))}
-.car{--cw:clamp(150px,calc((100dvh - 395px) * 9 / 16),340px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;width:100vw;margin:14px calc(50% - 50vw) 0;padding:10px calc(50vw - var(--cw) / 2) 18px;touch-action:pan-x}
+.car{--cw:clamp(150px,calc((100dvh - 405px) * 9 / 16),340px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;width:100vw;margin:0 calc(50% - 50vw) -34px;padding:24px calc(50vw - var(--cw) / 2) 52px;touch-action:pan-x}
 .car::-webkit-scrollbar{display:none}
 .slot{flex:none;width:var(--cw);scroll-snap-align:center;cursor:pointer}
-.slot .sum{width:100%;text-align:left;border-radius:min(4cqw,18px);box-shadow:0 22px 50px -26px rgba(20,20,19,.5);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.slot .sum{width:100%;text-align:left;border-radius:min(4cqw,18px);box-shadow:0 14px 32px -18px rgba(20,20,19,.45),0 2px 6px rgba(20,20,19,.06);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
 .slot:not(.cur) .sum{transform:scale(.88);opacity:.6}
 .sw{display:flex;gap:12px;justify-content:center;margin-top:4px}
 .sw button{width:26px;height:26px;border-radius:50%;border:.5px solid rgba(20,20,19,.25);padding:0;cursor:pointer;background:var(--c);transition:transform .2s;position:relative}
 .sw button[aria-pressed=true]{transform:scale(1.15)}.sw button[aria-pressed=true]::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ink)}
-.share .save{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border-radius:999px;padding:0 22px 0 18px;height:48px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.share .save,.share .mk{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:0 20px 0 16px;height:48px;text-decoration:none;white-space:nowrap}
+.share .mk{border-color:rgba(20,20,19,.3)}
 .share .save svg{width:18px;height:18px}
 .links{display:flex;gap:6px;align-items:center;margin-top:8px;font:400 14px var(--sans);color:var(--g550)}
 .links button{background:none;border:0;padding:6px;font:inherit;color:var(--g700);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(20,20,19,.25);text-underline-offset:3px}
@@ -179,12 +181,11 @@ body.snap *{transition:none!important;animation:none!important}
 .cta:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
 body.clean .cta{opacity:0;pointer-events:none}
 body.site .s{padding-bottom:max(76px,clamp(36px,7vh,80px))}
-body.site .s.poster{padding-bottom:12px}
+body.site .s.poster{padding-bottom:16px}
 .ask{display:flex;align-items:center;gap:10px;background:#fff;border:.5px solid rgba(31,30,29,.15);border-radius:14px;padding:10px 10px 10px 16px;max-width:620px;margin:30px auto 0;text-align:left;box-shadow:0 4px 20px rgba(0,0,0,.035)}
 .ask code{flex:1;font:400 14px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
 .ask{width:100%}
 @media (max-width:640px){.ask{flex-direction:column;align-items:stretch;padding:14px}.ask code{font-size:13px}}
-body.clean .top,body.clean .bars{opacity:0}
 .btns{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
 .btn{font:500 15px var(--sans);padding:11px 20px;border-radius:10px;border:0;background:var(--ink);color:var(--ivory);cursor:pointer;min-height:44px}
 .btn.alt{background:transparent;color:var(--ink);border:.5px solid var(--ink)}
@@ -373,6 +374,7 @@ const L = ES ? {
   summary: (y, t, p, a, m, pr, l, s, w, ar) => `My ${y} in Claude Code ✻\n${t} tokens · ${p} messages · ${a} active days\nModel: ${m} · Project: ${pr}${l ? ` · Language: ${l}` : ''}\nStreak: ${s} days${w ? ` · Word: “${w}”` : ''} · ${ar}`,
 };
 const Q = w => ES ? `«${w}»` : `“${w}”`;
+const REPO = (D.site && D.site.repo) || 'https://github.com/aaangelmartin/claude-code-wrapped';
 const SITE = D.site || null, PROMPT = SITE ? `Make my Claude Code Wrapped: ${SITE.repo}` : '';
 if (SITE) document.body.classList.add('site');
 const day = s => { const [, m, d] = s.slice(0, 10).split('-').map(Number); return L.day(d, L.months[m - 1]); };
@@ -603,7 +605,9 @@ if (!SITE) S.push(['ivory share-s', `
     <p class="sub rv d1">${L.pick}</p>
     <div class="car rv d1" id="car">${THEMES.map(([t], i) => `<div class="slot${i ? '' : ' cur'}" data-k="${i}"><div class="sum t-${t}">${CARD}</div></div>`).join('')}</div>
     <div class="sw rv d2" role="group" aria-label="${L.pickAria}">${THEMES.map(([t, c], i) => `<button type="button" style="--c:${c}" data-k="${i}" aria-label="${L.themes[i]}" aria-pressed="${!i}"></button>`).join('')}</div>
-    <button class="btn save rv d3" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg><span class="lb">${L.save}</span></button>
+    <div class="acts rv d3"><button class="btn save" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg><span class="lb">${L.save}</span></button>
+      <a class="btn alt mk" href="${REPO}" target="_blank" rel="noopener">${spark(16)}${L.make}</a>
+    </div>
     <div class="links rv d4"><button type="button" id="copy">${L.copy}</button>·<button type="button" id="again">${L.again}</button></div>
     <a class="byline rv d4" href="${BY}">${L.by} ${AAA(13)}</a>
   </div>`]);
@@ -869,6 +873,16 @@ function fit() {
     if (s.classList.contains('poster')) return;
     const cs = getComputedStyle(s);
     const avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const car = s.querySelector('.car');
+    if (car) {  /* share screen: shrink the cards, never zoom (zoom would cut the carousel short of the edges) */
+      car.style.removeProperty('--cw');
+      for (let k = 0; k < 4; k++) {
+        const over = inn.scrollHeight - avail; if (over <= 0) break;
+        const w = car.firstElementChild.getBoundingClientRect().width;
+        car.style.setProperty('--cw', Math.max(110, w - over * 9 / 16 - 1) + 'px');
+      }
+      return;
+    }
     for (let k = 0; k < 4; k++) {  /* zoom changes wrapping, so settle in a few passes */
       const z = +inn.style.zoom || 1, need = inn.scrollHeight * z;
       if (need <= avail) break;
