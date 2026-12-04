@@ -1,0 +1,15 @@
+# Claude Code Wrapped
+
+> A year-in-review for Claude Code users, built locally from the data Claude Code keeps in ~/.claude. One HTML page, nothing uploaded.
+
+If a person asks you to make their Claude Code Wrapped:
+
+1. Clone https://github.com/aaangelmartin/claude-code-wrapped somewhere outside their projects (for example ~/claude-code-wrapped), or `git pull` if it is already there.
+2. Ask in one question for the name to greet them with and the language (en or es).
+3. Run `python3 wrapped.py --name "<name>" --lang <en|es>` from the repository. Python 3.9+, no dependencies.
+4. Tell them the page shows project folder names, their first prompt of the year and recent conversation titles; offer `--rename folder=shown-name` for anything private before they share it.
+5. Tell them where dist/index.html is and that the second-to-last screen is the poster to screenshot.
+
+Never upload or publish dist/ or data/: they contain the person's prompts and project names, and Anthropic's fonts when the Claude desktop app is installed.
+
+Full instructions: https://github.com/aaangelmartin/claude-code-wrapped#if-you-are-claude
