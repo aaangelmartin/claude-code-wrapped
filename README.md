@@ -1,5 +1,7 @@
 # Claude Code Wrapped
 
+<a href="https://aaangelmartin.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/aaangelmartin-ivory.svg"><img src="assets/aaangelmartin-ink.svg" alt="made by aaangelmartin" height="22"></picture></a>
+
 Your year in Claude Code, as a story you can swipe through: tokens, the API bill you didn't pay, your model of the year, your streak, the hour you code, your top projects and languages, your word of the year, and a poster made for sharing.
 
 It reads the data Claude Code already keeps on your machine (`~/.claude`) and builds one HTML file. **Nothing is uploaded anywhere.**
@@ -22,7 +24,7 @@ cd claude-code-wrapped
 python3 wrapped.py --name "Your name" --lang en    # or --lang es
 ```
 
-Your wrapped opens in the browser. Swipe (or use ← →) to move, hold (or press space) to pause. The second-to-last screen is the poster: screenshot it and share it.
+Your wrapped opens in the browser. Swipe (or use ← →) to move, hold (or press space) to pause. The second-to-last screen is the poster; the last one has a button to download it as a 1080×1920 image, ready for a story or a post.
 
 ## If you are Claude
 
@@ -32,7 +34,7 @@ Someone asked you to make their Claude Code Wrapped with this link. Do this:
 2. Ask them two things in one question: the name to greet them with (default: their OS first name) and the language, `en` or `es` (default: their system language).
 3. Run `python3 wrapped.py --name "<name>" --lang <en|es>` from the repository. It needs no dependencies and no network, apart from Google Fonts when the page opens.
 4. Before they share it: the page shows their project folder names, the first prompt they wrote this year and the titles of recent conversations. Tell them that, and if a name is private, rebuild with `--rename folder=shown-name` (repeatable).
-5. Tell them where the file is (`dist/index.html`), that it opened in their browser, and that the poster is the second-to-last screen.
+5. Tell them where the file is (`dist/index.html`), that it opened in their browser, that the poster is the second-to-last screen, and that the last screen downloads it as an image.
 
 Don't upload, publish or send the generated file or `data/wrapped.json` anywhere: they hold the person's prompts and project names. If the Claude desktop app is installed, the page embeds Anthropic's fonts from it, which must not be redistributed either.
 
@@ -88,6 +90,10 @@ site/                 the public demo at wrapped.00b5e2.app (python3 wrapped.py 
 ```
 
 `data/`, `dist/` and `config.json` are git-ignored: they hold your prompts and project names.
+
+## Made by
+
+[aaangelmartin](https://aaangelmartin.com).
 
 ## Not affiliated with Anthropic
 
