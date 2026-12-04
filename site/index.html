@@ -127,8 +127,11 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:0 0 20px;text-wrap:bal
 
 /* summary poster: a 9:16 story card, sized in cqw so it looks the same on every screen */
 .s.poster{padding:12px;align-items:center;justify-content:center}
-.s.poster .in{max-width:none;display:flex;justify-content:center}
-.sum{container-type:inline-size;width:min(100%,calc((100dvh - 24px) * 9 / 16));aspect-ratio:9/16;background:var(--ivory);color:var(--ink);border-radius:min(5cqw,28px);
+.s.poster .in{max-width:none;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dl{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--sans);padding:0 18px 0 14px;height:44px;border-radius:999px;border:0;background:var(--ink);color:var(--ivory);cursor:pointer;box-shadow:0 10px 26px -12px rgba(20,20,19,.6);transition:transform .2s,opacity .2s}
+.dl:active{transform:scale(.96)}.dl:disabled{opacity:.7;cursor:progress}.dl:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dl svg{width:18px;height:18px;flex:none}
+.sum{container-type:inline-size;width:min(100%,calc((100dvh - 24px - 56px) * 9 / 16));aspect-ratio:9/16;flex:none;background:var(--ivory);color:var(--ink);border-radius:min(5cqw,28px);
   padding:7cqw 7cqw 6cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 90px -40px rgba(20,20,19,.55);position:relative;overflow:hidden}
 .sum .hd{display:flex;justify-content:space-between;align-items:center;gap:3cqw}
 .sum .hd .ttl{font:300 6.4cqw/1 var(--serif);letter-spacing:-.02em}
@@ -566,6 +569,7 @@ S.push(['clay poster', `
       </div>
       <div class="ft"><span class="pill">${esc(persona[0])}</span><span class="url" style="color:var(--ink)">${AAA('3.6cqw')}</span></div>
     </div>
+    <button class="dl save rv d4" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg><span class="lb">${L.save}</span></button>
   </div>`]);
 
 /* 16 · outro with the actions */
@@ -578,7 +582,7 @@ S.push(['ivory', `
     ${SITE ? `<p class="k mut rv d3" style="margin:34px 0 0">${L.askK}</p>
     <div class="ask rv d3"><code>${esc(PROMPT)}</code><button class="btn" id="copy">${L.copyPrompt}</button></div>
     <div class="btns rv d4"><a class="btn alt" href="${esc(SITE.repo)}" style="text-decoration:none;display:inline-flex;align-items:center">${L.github}</a><button class="btn alt" id="again">${L.again}</button></div>`
-    : `<div class="btns rv d3" style="margin-top:34px"><button class="btn" id="save">${L.save}</button><button class="btn alt" id="copy">${L.copy}</button><button class="btn alt" id="again">${L.again}</button></div>`}
+    : `<div class="btns rv d3" style="margin-top:34px"><button class="btn save" id="save">${L.save}</button><button class="btn alt" id="copy">${L.copy}</button><button class="btn alt" id="again">${L.again}</button></div>`}
     <a class="byline rv d4" href="${BY}" style="margin-top:30px">${L.by} ${AAA(14)}</a>
   </div>`]);
 
@@ -749,36 +753,49 @@ const loadLib = () => window.htmlToImage ? Promise.resolve() : new Promise((ok, 
   sc.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';
   sc.onload = ok; sc.onerror = ko; document.head.append(sc);
 });
-const fontCSS = () => [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
-  .filter(r => r instanceof CSSFontFaceRule && r.cssText.includes('Anthropic')).map(r => r.cssText).join('\n');
+/* fonts for the image: Anthropic's are inline already; otherwise inline the Latin Google Fonts as data URLs */
+const toData = u => fetch(u).then(r => r.blob()).then(b => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }));
+let fontsCache;
+const fontCSS = () => fontsCache ||= (async () => {
+  const own = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
+    .filter(r => r instanceof CSSFontFaceRule && r.cssText.includes('Anthropic')).map(r => r.cssText).join('\n');
+  if (own) return own;
+  const link = document.querySelector('link[href*="fonts.googleapis.com/css"]');
+  if (!link) return '';
+  try {
+    const faces = ((await (await fetch(link.href)).text()).match(/@font-face\s*{[^}]*}/g) || []).filter(f => /unicode-range:[^;]*U\+0000-00FF/i.test(f));
+    return (await Promise.all(faces.map(async f => { const u = f.match(/url\(([^)]+)\)/); return u ? f.replace(u[0], `url(${await toData(u[1])})`) : f; }))).join('\n');
+  } catch { return ''; }
+})();
 async function savePoster(btn) {
   const card = $('.sum'), slide = card.closest('.s'), had = slide.classList.contains('on');
-  btn.disabled = true; btn.textContent = L.saving;
+  const say = t => (btn.querySelector('.lb') || btn).textContent = t;
+  btn.disabled = true; say(L.saving);
   try {
     await loadLib();
     document.body.classList.add('snap'); slide.classList.add('on');
     const keep = card.getAttribute('style');
     card.style.cssText += ';width:360px;height:640px;border-radius:0;box-shadow:none';
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const css = fontCSS();
+    const css = await fontCSS();
     const url = await htmlToImage.toPng(card, { pixelRatio: 3, width: 360, height: 640, ...(css ? { fontEmbedCSS: css } : {}) });
     keep === null ? card.removeAttribute('style') : card.setAttribute('style', keep);
     const name = `claude-code-wrapped-${D.year}.png`;
     const blob = await (await fetch(url)).blob(), file = new File([blob], name, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) {
-      try { await navigator.share({ files: [file] }); btn.textContent = L.saved; return; } catch (e) { if (e.name === 'AbortError') { btn.textContent = L.save; return; } }
+      try { await navigator.share({ files: [file] }); say(L.saved); return; } catch (e) { if (e.name === 'AbortError') { say(L.save); return; } }
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    btn.textContent = L.saved;
-  } catch (e) { console.error(e); btn.textContent = L.saveFail; }
+    say(L.saved);
+  } catch (e) { console.error(e); say(L.saveFail); }
   finally {
     if (!had) slide.classList.remove('on');
     document.body.classList.remove('snap'); btn.disabled = false;
-    setTimeout(() => btn.textContent = L.save, 2500);
+    setTimeout(() => say(L.save), 2500);
   }
 }
-if ($('#save')) $('#save').onclick = e => savePoster(e.currentTarget);
+document.querySelectorAll('.save').forEach(b => b.onclick = e => { e.stopPropagation(); savePoster(b); });
 $('#copy').onclick = async e => {
   const label = SITE ? L.copyPrompt : L.copy;
   try { await navigator.clipboard.writeText(SITE ? PROMPT : summary); e.target.textContent = L.copied; } catch { e.target.textContent = L.copyFail; }
