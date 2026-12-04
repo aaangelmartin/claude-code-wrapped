@@ -753,8 +753,20 @@ const loadLib = () => window.htmlToImage ? Promise.resolve() : new Promise((ok, 
   sc.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';
   sc.onload = ok; sc.onerror = ko; document.head.append(sc);
 });
-const fontCSS = () => [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
-  .filter(r => r instanceof CSSFontFaceRule && r.cssText.includes('Anthropic')).map(r => r.cssText).join('\n');
+/* fonts for the image: Anthropic's are inline already; otherwise inline the Latin Google Fonts as data URLs */
+const toData = u => fetch(u).then(r => r.blob()).then(b => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }));
+let fontsCache;
+const fontCSS = () => fontsCache ||= (async () => {
+  const own = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
+    .filter(r => r instanceof CSSFontFaceRule && r.cssText.includes('Anthropic')).map(r => r.cssText).join('\n');
+  if (own) return own;
+  const link = document.querySelector('link[href*="fonts.googleapis.com/css"]');
+  if (!link) return '';
+  try {
+    const faces = ((await (await fetch(link.href)).text()).match(/@font-face\s*{[^}]*}/g) || []).filter(f => /unicode-range:[^;]*U\+0000-00FF/i.test(f));
+    return (await Promise.all(faces.map(async f => { const u = f.match(/url\(([^)]+)\)/); return u ? f.replace(u[0], `url(${await toData(u[1])})`) : f; }))).join('\n');
+  } catch { return ''; }
+})();
 async function savePoster(btn) {
   const card = $('.sum'), slide = card.closest('.s'), had = slide.classList.contains('on');
   const say = t => (btn.querySelector('.lb') || btn).textContent = t;
@@ -765,7 +777,7 @@ async function savePoster(btn) {
     const keep = card.getAttribute('style');
     card.style.cssText += ';width:360px;height:640px;border-radius:0;box-shadow:none';
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const css = fontCSS();
+    const css = await fontCSS();
     const url = await htmlToImage.toPng(card, { pixelRatio: 3, width: 360, height: 640, ...(css ? { fontEmbedCSS: css } : {}) });
     keep === null ? card.removeAttribute('style') : card.setAttribute('style', keep);
     const name = `claude-code-wrapped-${D.year}.png`;
