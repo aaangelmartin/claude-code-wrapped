@@ -689,6 +689,7 @@ function activate(i) {
   document.querySelectorAll('.chrome').forEach(c => c.style.color = ink);
   $('#bspark').style.color = s.classList.contains('clay') ? '#141413' : '#d97757';
   document.body.classList.toggle('clean', i === POSTER);
+  if (i === POSTER) document.body.dataset.hostedBadge = 'hidden'; else delete document.body.dataset.hostedBadge;
   if (i === POSTER) burst();
 }
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(+e.target.dataset.i); }), { root: deck, threshold: .6 });
