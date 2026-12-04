@@ -126,9 +126,10 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:0 0 20px;text-wrap:bal
 .bw{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.bleed{position:absolute}
 
 /* summary poster: a 9:16 story card, sized in cqw so it looks the same on every screen */
-.s.poster{padding:64px 12px 16px;align-items:center;justify-content:center}
-.s.poster .in{max-width:none;display:flex;justify-content:center}
-.sum{--pb:var(--ivory);--pf:var(--ink);--pm:var(--g550);--pa:var(--clay);--pl:rgba(20,20,19,.16);--ppb:var(--clay);--ppf:var(--ink);container-type:inline-size;width:min(100%,calc((100dvh - 80px) * 9 / 16));aspect-ratio:9/16;flex:none;background:var(--pb);color:var(--pf);border-radius:min(5cqw,28px);
+/* on screen the poster is the page itself, not a card; the download still renders it as a 9:16 image */
+.s.poster .in{flex:1;min-height:0;display:flex;flex-direction:column}
+.s.poster .sum{width:100%;max-width:calc((100dvh - 150px) / 1.62);margin:0 auto;aspect-ratio:auto;flex:1;padding:0;gap:4cqw;background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+.sum{--pb:var(--ivory);--pf:var(--ink);--pm:var(--g550);--pa:var(--clay);--pl:rgba(20,20,19,.16);--ppb:var(--clay);--ppf:var(--ink);container-type:inline-size;width:min(100%,calc((100dvh - 136px) * 9 / 16));aspect-ratio:9/16;flex:none;background:var(--pb);color:var(--pf);border-radius:min(5cqw,28px);
   padding:7cqw 7cqw 6cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 90px -40px rgba(20,20,19,.55);position:relative;overflow:hidden}
 .sum .hd{display:flex;justify-content:space-between;align-items:center;gap:3cqw}
 .sum .hd .ttl{font:300 6.4cqw/1 var(--serif);letter-spacing:-.02em}
@@ -154,11 +155,14 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:0 0 20px;text-wrap:bal
 .sum.t-ink{--pb:#141413;--pf:#faf9f5;--pm:#87867f;--pa:#faf9f5;--pl:rgba(250,249,245,.16);--ppb:#faf9f5;--ppf:#141413}
 .sum.t-oat{--pb:#e8e6dc;--pf:#141413;--pm:#73726c;--pa:#c6613f;--pl:rgba(20,20,19,.16);--ppb:#141413;--ppf:#faf9f5}
 /* share screen: pick a colour, download */
+/* end screen: comes after the poster, outside the story (no bars, no swiping) */
+.end{position:fixed;inset:0;z-index:20;background:var(--ivory);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:max(28px,env(safe-area-inset-top)) max(6vw,20px) max(22px,env(safe-area-inset-bottom));opacity:0;transition:opacity .5s ease}
+.end.show{opacity:1}.end[hidden]{display:none}
+.end>.in{position:relative;z-index:1}
 .share{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:none}
 .share h2{font:300 clamp(24px,3.6vh,34px)/1.1 var(--serif);letter-spacing:-.02em;margin:0}
 .share .sub{font:400 14px var(--sans);color:var(--g550);margin:8px 0 0}
-.s.share-s{padding-bottom:max(16px,env(safe-area-inset-bottom))}
-.car{--cw:clamp(150px,calc((100dvh - 405px) * 9 / 16),340px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;width:100vw;margin:0 calc(50% - 50vw) -34px;padding:24px calc(50vw - var(--cw) / 2) 52px;touch-action:pan-x}
+.car{--cw:clamp(130px,calc((100dvh - 450px) * 9 / 16),340px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;width:100vw;margin:0 calc(50% - 50vw) -34px;padding:24px calc(50vw - var(--cw) / 2) 52px;touch-action:pan-x}
 .car::-webkit-scrollbar{display:none}
 .slot{flex:none;width:var(--cw);scroll-snap-align:center;cursor:pointer}
 .slot .sum{width:100%;text-align:left;border-radius:min(4cqw,18px);box-shadow:0 14px 32px -18px rgba(20,20,19,.45),0 2px 6px rgba(20,20,19,.06);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
@@ -166,7 +170,9 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:0 0 20px;text-wrap:bal
 .sw{display:flex;gap:12px;justify-content:center;margin-top:4px}
 .sw button{width:26px;height:26px;border-radius:50%;border:.5px solid rgba(20,20,19,.25);padding:0;cursor:pointer;background:var(--c);transition:transform .2s;position:relative}
 .sw button[aria-pressed=true]{transform:scale(1.15)}.sw button[aria-pressed=true]::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ink)}
-.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,400px);margin-top:16px}.acts .save{grid-column:1/-1;justify-content:center}
+.acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;height:48px;text-decoration:none;white-space:nowrap;padding:0 16px}
+.acts .alt{border-color:rgba(20,20,19,.3)}
 .share .save,.share .mk{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:0 20px 0 16px;height:48px;text-decoration:none;white-space:nowrap}
 .share .mk{border-color:rgba(20,20,19,.3)}
 .share .save svg{width:18px;height:18px}
@@ -179,9 +185,8 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:0 0 20px;text-wrap:bal
 .byline:hover{color:var(--ink)}
 body.snap *{transition:none!important;animation:none!important}
 .cta:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
-body.clean .cta{opacity:0;pointer-events:none}
-body.site .s{padding-bottom:max(76px,clamp(36px,7vh,80px))}
-body.site .s.poster{padding-bottom:16px}
+.s{padding-bottom:max(76px,clamp(36px,7vh,80px))}
+
 .ask{display:flex;align-items:center;gap:10px;background:#fff;border:.5px solid rgba(31,30,29,.15);border-radius:14px;padding:10px 10px 10px 16px;max-width:620px;margin:30px auto 0;text-align:left;box-shadow:0 4px 20px rgba(0,0,0,.035)}
 .ask code{flex:1;font:400 14px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
 .ask{width:100%}
@@ -202,7 +207,6 @@ body.site .s.poster{padding-bottom:16px}
 .on .clock line{stroke-dashoffset:0}
 .seg i{transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .on .seg i{transform:none}
-.poster.on .sum{animation:cardin 1.2s cubic-bezier(.2,.9,.25,1.08) both}
 @keyframes cardin{from{transform:perspective(1000px) rotateX(22deg) translateY(80px) scale(.9);opacity:0}}
 .composer.sent .send{animation:sendp .45s ease}
 @keyframes sendp{50%{transform:scale(.8)}}
@@ -592,26 +596,26 @@ const CARD = `
       </div>
       <div class="ft"><span class="pill">${esc(persona[0])}</span><span class="url">${AAA('3.6cqw')}</span></div>`;
 const THEMES = [['ivory', '#faf9f5'], ['clay', '#d97757'], ['dark', '#262624'], ['ink', '#141413'], ['oat', '#e8e6dc']];
-S.push(['clay poster', `
+S.push(['ivory poster', `
   <div class="in">
     <div class="sum">${CARD}
     </div>
   </div>`]);
 
-/* 16 · outro with the actions */
-if (!SITE) S.push(['ivory share-s', `
+/* end screen (not a slide): pick a colour, download, start over, make yours */
+const END = !SITE ? `
   <div class="in share">
     <h2 class="rv">${L.thanks(esc(NAME))}</h2>
     <p class="sub rv d1">${L.pick}</p>
     <div class="car rv d1" id="car">${THEMES.map(([t], i) => `<div class="slot${i ? '' : ' cur'}" data-k="${i}"><div class="sum t-${t}">${CARD}</div></div>`).join('')}</div>
     <div class="sw rv d2" role="group" aria-label="${L.pickAria}">${THEMES.map(([t, c], i) => `<button type="button" style="--c:${c}" data-k="${i}" aria-label="${L.themes[i]}" aria-pressed="${!i}"></button>`).join('')}</div>
     <div class="acts rv d3"><button class="btn save" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg><span class="lb">${L.save}</span></button>
-      <a class="btn alt mk" href="${REPO}" target="_blank" rel="noopener">${spark(16)}${L.make}</a>
+      <a class="btn alt" href="${esc(REPO)}" target="_blank" rel="noopener">${spark(16)}${L.make}</a>
+      <button class="btn alt" type="button" id="again">${L.again}</button>
     </div>
-    <div class="links rv d4"><button type="button" id="copy">${L.copy}</button>·<button type="button" id="again">${L.again}</button></div>
+    <div class="links rv d4"><button type="button" id="copy">${L.copy}</button></div>
     <a class="byline rv d4" href="${BY}">${L.by} ${AAA(13)}</a>
-  </div>`]);
-else S.push(['ivory', `
+  </div>` : `
   ${bleed('120vh', 'rgba(217,119,87,.09)', 'left:-40vh;bottom:-50vh')}
   <div class="in" style="text-align:center;display:grid;justify-items:center">
     <div class="pop" style="margin-bottom:28px">${spark(72)}</div>
@@ -622,10 +626,11 @@ else S.push(['ivory', `
     <div class="btns rv d4"><a class="btn alt" href="${esc(SITE.repo)}" style="text-decoration:none;display:inline-flex;align-items:center">${L.github}</a><button class="btn alt" id="again">${L.again}</button></div>`
     : ''}
     <a class="byline rv d4" href="${BY}" style="margin-top:30px">${L.by} ${AAA(14)}</a>
-  </div>`]);
+  </div>`;
 
 /* render */
-if (SITE) document.body.insertAdjacentHTML('beforeend', `<a class="cta" href="${esc(SITE.repo)}">${spark(16)}${L.make}</a>`);
+document.body.insertAdjacentHTML('beforeend', `<a class="cta" href="${esc(REPO)}" target="_blank" rel="noopener">${spark(16)}${L.make}</a>`);
+document.body.insertAdjacentHTML('beforeend', `<div class="end" id="end" role="dialog" aria-modal="true" aria-label="${L.again}" hidden>${END}</div>`);
 const deck = $('#deck');
 deck.innerHTML = S.map(([c, h], i) => `<section class="s ${c}" data-i="${i}" aria-label="${i + 1} de ${S.length}">${h}</section>`).join('');
 $('#bars').innerHTML = S.map(() => '<i><b></b></i>').join('');
@@ -736,7 +741,39 @@ function activate(i) {
 }
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(+e.target.dataset.i); }), { root: deck, threshold: .6 });
 slides.forEach(s => io.observe(s));
-const go = i => { elapsed = 0; slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'start' }); };
+const endEl = $('#end');
+const ended = () => !endEl.hidden;
+function openEnd() {
+  if (ended()) return;
+  hold = false; endEl.hidden = false; fitEnd();
+  requestAnimationFrame(() => requestAnimationFrame(() => endEl.classList.add('show', 'on')));
+}
+function closeEnd() {
+  endEl.classList.remove('show', 'on'); endEl.hidden = true;
+  deck.style.scrollBehavior = 'auto'; slides[0].scrollIntoView({ behavior: 'auto', inline: 'start' }); deck.style.scrollBehavior = '';
+  elapsed = 0;
+}
+/* end screen: shrink the poster previews until everything fits (never zoom: the carousel must reach the edges) */
+function fitEnd() {
+  const car = $('#car'), inn = endEl.firstElementChild; if (!car || endEl.hidden) return;
+  car.style.removeProperty('--cw');
+  const cs = getComputedStyle(endEl), avail = endEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  for (let k = 0; k < 4; k++) {
+    const over = inn.getBoundingClientRect().height - avail; if (over <= 0) break;
+    const w = car.firstElementChild.getBoundingClientRect().width;
+    car.style.setProperty('--cw', Math.max(110, w - over * 9 / 16 - 1) + 'px');
+  }
+}
+addEventListener('resize', () => setTimeout(fitEnd, 130));
+const go = i => {
+  if (ended()) return;
+  if (i >= slides.length) return openEnd();
+  elapsed = 0; slides[Math.max(0, i)].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'start' });
+};
+/* swiping on past the poster (the deck can't scroll further) */
+let tx = null;
+deck.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+deck.addEventListener('touchend', e => { if (tx !== null && cur === slides.length - 1 && e.changedTouches[0].clientX - tx < -50) openEnd(); tx = null; }, { passive: true });
 
 /* parallax while swiping; slides fully off screen reset so they replay */
 let ticking = false;
@@ -776,6 +813,7 @@ deck.addEventListener('pointerdown', e => { if (e.target.closest('button,a,.car'
 const release = () => { if (hold && performance.now() - downAt > 280) held = true; hold = false; };
 addEventListener('pointerup', release); addEventListener('pointercancel', () => { hold = false; });
 addEventListener('keydown', e => {
+  if (ended()) return;
   if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
   if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
   if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); setPlay(!playing); }
@@ -785,7 +823,7 @@ deck.addEventListener('click', e => {
   if (held) { held = false; return; }
   go(e.clientX > innerWidth * .3 ? cur + 1 : cur - 1);
 });
-$('#again').onclick = () => go(0);
+$('#again').onclick = closeEnd;
 /* poster -> 1080x1920 PNG, rendered in the page with html-to-image */
 const loadLib = () => window.htmlToImage ? Promise.resolve() : new Promise((ok, ko) => {
   const sc = document.createElement('script');
@@ -870,19 +908,8 @@ if (!reduce) {
 function fit() {
   slides.forEach(s => {
     const inn = s.querySelector('.in'); inn.style.zoom = 1;
-    if (s.classList.contains('poster')) return;
     const cs = getComputedStyle(s);
     const avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const car = s.querySelector('.car');
-    if (car) {  /* share screen: shrink the cards, never zoom (zoom would cut the carousel short of the edges) */
-      car.style.removeProperty('--cw');
-      for (let k = 0; k < 4; k++) {
-        const over = inn.scrollHeight - avail; if (over <= 0) break;
-        const w = car.firstElementChild.getBoundingClientRect().width;
-        car.style.setProperty('--cw', Math.max(110, w - over * 9 / 16 - 1) + 'px');
-      }
-      return;
-    }
     for (let k = 0; k < 4; k++) {  /* zoom changes wrapping, so settle in a few passes */
       const z = +inn.style.zoom || 1, need = inn.scrollHeight * z;
       if (need <= avail) break;
